@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoramento 2º RDQA 2026</title>
+  <link rel="stylesheet" href="custom.css?v=20261222a">
+</head>
+<body>
+  <div class="pagina">
+    <header class="app-header">
+      <div class="app-header-left">
+        <img src="logo-asplan.png" alt="" class="app-logo" id="logo">
+        <div>
+          <h1 class="app-title">Monitoramento do preenchimento — 2º RDQA 2026</h1>
+          <p class="app-subtitle" id="subtitulo">Carregando…</p>
+        </div>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="btn-refresh" id="btn-refresh">Atualizar</button>
+        <button type="button" class="btn-clear" id="btn-clear">Limpar filtros</button>
+      </div>
+    </header>
+    <p class="aviso" id="aviso" hidden></p>
+
+    <div class="filter-bar">
+      <div>
+        <div class="filter-label">Secretaria executiva</div>
+        <select id="filtro-se" class="filtro" multiple size="4"></select>
+      </div>
+      <div>
+        <div class="filter-label">Área responsável</div>
+        <select id="filtro-area" class="filtro" multiple size="4"></select>
+      </div>
+      <div>
+        <div class="filter-label">Recorte</div>
+        <select id="filtro-recorte" class="filtro">
+          <option value="Geral">Geral</option>
+          <option value="Ações">Ações</option>
+          <option value="Meta">Meta</option>
+        </select>
+      </div>
+      <div>
+        <div class="filter-label">Status preenchimento</div>
+        <select id="filtro-status" class="filtro" multiple size="4"></select>
+      </div>
+      <div>
+        <div class="filter-label">Responsável ASPLAN</div>
+        <select id="filtro-responsavel" class="filtro" multiple size="4"></select>
+      </div>
+    </div>
+
+    <div class="section-title">Preenchimento pelas áreas</div>
+    <div class="kpi-row" id="kpis-preenchimento"></div>
+    <div class="chart-row chart-row-donut">
+      <div class="chart-card"><div id="fig-donut" class="chart-plot"></div></div>
+      <div class="chart-card"><div id="fig-serie" class="chart-plot"></div></div>
+    </div>
+    <div class="chart-row chart-row-se">
+      <div class="chart-card"><div id="fig-stack-se" class="chart-plot"></div></div>
+      <div class="chart-card"><div id="fig-mean-se" class="chart-plot"></div></div>
+    </div>
+
+    <div class="section-title">Qualificação ASPLAN</div>
+    <div class="kpi-row kpi-row-3" id="kpis-validacao"></div>
+    <div class="section-title">Das metas completas — percentual por status de validação</div>
+    <div class="kpi-row" id="kpis-completas"></div>
+    <div class="chart-row chart-row-fila">
+      <div class="chart-card"><div id="fig-carga" class="chart-plot chart-plot-alto"></div></div>
+      <div class="chart-card">
+        <div class="table-toolbar">
+          <div class="kpi-label">Fila operacional</div>
+          <button type="button" class="btn-exportar" id="btn-exportar">Baixar xlsx</button>
+        </div>
+        <div class="tabela-wrap">
+          <table class="metas">
+            <thead>
+              <tr>
+                <th>Meta</th>
+                <th>Secretaria</th>
+                <th>Área</th>
+                <th>Status</th>
+                <th>%</th>
+                <th>Validação</th>
+                <th>Responsável ASPLAN</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-corpo"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="plotly.min.js" defer></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js?v=20261222a" defer></script>
+</body>
+</html>
